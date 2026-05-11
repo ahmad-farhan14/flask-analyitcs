@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+data_detail_wilayah.json
+eksplorasi_lengkap.json
+ringkasan_analisis.json
+*.csv

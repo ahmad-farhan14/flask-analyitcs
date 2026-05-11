@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #fafafa;
+}
+
+/* Modern Monochrome Gradient */
+.gradient-bg {
+    background: linear-gradient(135deg, #09090b 0%, #27272a 100%);
+}
+
+/* Card Styles */
+.card-elegant {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Monochrome accent line */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #000000;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* UI Elements */
+.badge-status {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.table-row {
+    transition: all 0.2s ease;
+}
+
+.table-row:hover {
+    background-color: #f4f4f5;
+}
+
+.insight-card {
+    position: relative;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.insight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #000000;
+}
+
+/* View Toggle Animations */
+.hidden-section {
+    display: none;
+}
+
+.visible-section {
+    display: block;
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* STICKY HEADER STYLES & TRANSITIONS */
+#main-navbar {
+    transition: all 0.3s ease-in-out;
+    background: transparent;
+    /* Default transparent */
+}
+
+/* Elements inside navbar transitions */
+.nav-text,
+.nav-subtext {
+    transition: color 0.3s ease;
+}
+
+.logo-box {
+    transition: background-color 0.3s ease;
+}
+
+.logo-icon {
+    transition: color 0.3s ease;
+}
+
+/* DEFAULT STATE (Top of page - Dark Background) */
+.nav-text {
+    color: #ffffff;
+}
+
+.nav-subtext {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.logo-box {
+    background-color: #ffffff;
+}
+
+.logo-icon {
+    color: #000000;
+}
+
+/* SCROLLED STATE (White Background) */
+.nav-scrolled {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.nav-scrolled .nav-text {
+    color: #000000;
+}
+
+.nav-scrolled .nav-subtext {
+    color: #6b7280;
+}
+
+.nav-scrolled .logo-box {
+    background-color: #000000;
+}
+
+.nav-scrolled .logo-icon {
+    color: #ffffff;
+}
+
+/* Cursor pointer for scroll to top */
+.scroll-trigger {
+    cursor: pointer;
+}
